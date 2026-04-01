@@ -1,0 +1,584 @@
+modbus:
+  - name: waveshare_relay_board
+    type: tcp
+    host: 192.168.0.107
+    port: 502
+    timeout: 5
+    delay: 2
+
+  sensors:
+      # Voltage Measurements (Line-to-Neutral)
+      - name: "PQM L1 Voltage"
+        unique_id: pqm_l1_voltage
+        slave: 1
+        address: 54
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "V"
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L2 Voltage"
+        unique_id: pqm_l2_voltage
+        slave: 1
+        address: 58
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "V"
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L3 Voltage"
+        unique_id: pqm_l3_voltage
+        slave: 1
+        address: 62
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "V"
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM Average Voltage LN"
+        unique_id: pqm_avg_voltage_ln
+        slave: 1
+        address: 66
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "V"
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 5
+
+      # Voltage Measurements (Line-to-Line)
+      - name: "PQM L12 Voltage"
+        unique_id: pqm_l12_voltage
+        slave: 1
+        address: 70
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "V"
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L23 Voltage"
+        unique_id: pqm_l23_voltage
+        slave: 1
+        address: 74
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "V"
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L31 Voltage"
+        unique_id: pqm_l31_voltage
+        slave: 1
+        address: 78
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "V"
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM Average Voltage LL"
+        unique_id: pqm_avg_voltage_ll
+        slave: 1
+        address: 82
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "V"
+        device_class: voltage
+        state_class: measurement
+        scan_interval: 5
+
+      # Current Measurements
+      - name: "PQM L1 Current"
+        unique_id: pqm_l1_current
+        slave: 1
+        address: 86
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "A"
+        device_class: current
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L2 Current"
+        unique_id: pqm_l2_current
+        slave: 1
+        address: 90
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "A"
+        device_class: current
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L3 Current"
+        unique_id: pqm_l3_current
+        slave: 1
+        address: 94
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "A"
+        device_class: current
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM Neutral Current"
+        unique_id: pqm_neutral_current
+        slave: 1
+        address: 102
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "A"
+        device_class: current
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM Average Current"
+        unique_id: pqm_avg_current
+        slave: 1
+        address: 98
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "A"
+        device_class: current
+        state_class: measurement
+        scan_interval: 5
+
+      # Frequency
+      - name: "PQM Frequency"
+        unique_id: pqm_frequency
+        slave: 1
+        address: 128
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "Hz"
+        device_class: frequency
+        state_class: measurement
+        scan_interval: 5
+
+      # Power Factor
+      - name: "PQM System Power Factor"
+        unique_id: pqm_system_pf
+        slave: 1
+        address: 124
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 3
+        device_class: power_factor
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L1 Power Factor"
+        unique_id: pqm_l1_pf
+        slave: 1
+        address: 118
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 3
+        device_class: power_factor
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L2 Power Factor"
+        unique_id: pqm_l2_pf
+        slave: 1
+        address: 120
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 3
+        device_class: power_factor
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L3 Power Factor"
+        unique_id: pqm_l3_pf
+        slave: 1
+        address: 122
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 3
+        device_class: power_factor
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM Average Power Factor"
+        unique_id: pqm_avg_pf
+        slave: 1
+        address: 126
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 3
+        device_class: power_factor
+        state_class: measurement
+        scan_interval: 5
+
+      # Active Power (kW)
+      - name: "PQM L1 Power"
+        unique_id: pqm_l1_power
+        slave: 1
+        address: 130
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kW"
+        device_class: power
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L2 Power"
+        unique_id: pqm_l2_power
+        slave: 1
+        address: 134
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kW"
+        device_class: power
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L3 Power"
+        unique_id: pqm_l3_power
+        slave: 1
+        address: 138
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kW"
+        device_class: power
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM Total Power"
+        unique_id: pqm_total_power
+        slave: 1
+        address: 142
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kW"
+        device_class: power
+        state_class: measurement
+        scan_interval: 5
+
+      # Apparent Power (kVA)
+      - name: "PQM L1 Apparent Power"
+        unique_id: pqm_l1_apparent_power
+        slave: 1
+        address: 146
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kVA"
+        device_class: apparent_power
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L2 Apparent Power"
+        unique_id: pqm_l2_apparent_power
+        slave: 1
+        address: 150
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kVA"
+        device_class: apparent_power
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L3 Apparent Power"
+        unique_id: pqm_l3_apparent_power
+        slave: 1
+        address: 154
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kVA"
+        device_class: apparent_power
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM Total Apparent Power"
+        unique_id: pqm_total_apparent_power
+        slave: 1
+        address: 158
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kVA"
+        device_class: apparent_power
+        state_class: measurement
+        scan_interval: 5
+
+      # Reactive Power (kVAr)
+      - name: "PQM L1 Reactive Power"
+        unique_id: pqm_l1_reactive_power
+        slave: 1
+        address: 162
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kVAr"
+        device_class: reactive_power
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L2 Reactive Power"
+        unique_id: pqm_l2_reactive_power
+        slave: 1
+        address: 166
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kVAr"
+        device_class: reactive_power
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM L3 Reactive Power"
+        unique_id: pqm_l3_reactive_power
+        slave: 1
+        address: 170
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kVAr"
+        device_class: reactive_power
+        state_class: measurement
+        scan_interval: 5
+
+      - name: "PQM Total Reactive Power"
+        unique_id: pqm_total_reactive_power
+        slave: 1
+        address: 174
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kVAr"
+        device_class: reactive_power
+        state_class: measurement
+        scan_interval: 5
+
+      # Energy Measurements
+      - name: "PQM Import Energy"
+        unique_id: pqm_import_energy
+        slave: 1
+        address: 0
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 3
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        scan_interval: 30
+
+      - name: "PQM Export Energy"
+        unique_id: pqm_export_energy
+        slave: 1
+        address: 4
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 3
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        scan_interval: 30
+
+      - name: "PQM Total kVAh"
+        unique_id: pqm_total_kvah
+        slave: 1
+        address: 16
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 3
+        unit_of_measurement: "kVAh"
+        state_class: total_increasing
+        scan_interval: 30
+
+      # THD Measurements
+      - name: "PQM L1 Voltage THD"
+        unique_id: pqm_l1_voltage_thd
+        slave: 1
+        address: 178
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "%"
+        state_class: measurement
+        scan_interval: 10
+
+      - name: "PQM L2 Voltage THD"
+        unique_id: pqm_l2_voltage_thd
+        slave: 1
+        address: 180
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "%"
+        state_class: measurement
+        scan_interval: 10
+
+      - name: "PQM L3 Voltage THD"
+        unique_id: pqm_l3_voltage_thd
+        slave: 1
+        address: 182
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "%"
+        state_class: measurement
+        scan_interval: 10
+
+      - name: "PQM L1 Current THD"
+        unique_id: pqm_l1_current_thd
+        slave: 1
+        address: 184
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "%"
+        state_class: measurement
+        scan_interval: 10
+
+      - name: "PQM L2 Current THD"
+        unique_id: pqm_l2_current_thd
+        slave: 1
+        address: 186
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "%"
+        state_class: measurement
+        scan_interval: 10
+
+      - name: "PQM L3 Current THD"
+        unique_id: pqm_l3_current_thd
+        slave: 1
+        address: 188
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "%"
+        state_class: measurement
+        scan_interval: 10
+
+      # Maximum Demand
+      - name: "PQM Max Demand kW"
+        unique_id: pqm_max_demand_kw
+        slave: 1
+        address: 204
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kW"
+        device_class: power
+        state_class: measurement
+        scan_interval: 60
+
+      - name: "PQM Max Demand kVA"
+        unique_id: pqm_max_demand_kva
+        slave: 1
+        address: 208
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "kVA"
+        device_class: apparent_power
+        state_class: measurement
+        scan_interval: 60
+
+      # Operating Hours
+      - name: "PQM Load Hours"
+        unique_id: pqm_load_hours
+        slave: 1
+        address: 750
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "h"
+        device_class: duration
+        state_class: total_increasing
+        scan_interval: 60
+
+      - name: "PQM On Hours"
+        unique_id: pqm_on_hours
+        slave: 1
+        address: 200
+        input_type: input
+        data_type: float32
+        swap: word
+        precision: 2
+        unit_of_measurement: "h"
+        device_class: duration
+        state_class: total_increasing
+        scan_interval: 60
+
+
+
+        
